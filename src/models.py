@@ -13,7 +13,6 @@ class User(db.Model):
 
     favorites: Mapped[list["Favorite"]] = relationship("Favorite", back_populates="user", cascade="all, delete-orphan")
 
-git 
     def serialize(self):
         return {
             "id": self.id,
